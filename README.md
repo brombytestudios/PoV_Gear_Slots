@@ -10,7 +10,7 @@ Client add-on for **Path of Valheiman 6.0.16** together with **SeneaL UI 1.2.10*
 
 - **Quivers:** the nine Hunter_Legacy quivers go into PoV's quiver cell (3 arrow cells each). Hunter_Legacy's own quiver field is hidden in SeneaL UI. Only one quiver is worn at a time.
 - **Backpack:** a new PoV cell for backpacks next to the cape cell. The backpack stays the real shoulder item, so AdventureBackpacks keeps working, and SeneaL UI holds the cape beside it. The cape cell takes capes only.
-- **Set bonuses:** the cape held beside a worn backpack counts for set bonuses.
+- **Set bonuses:** the cape held beside a worn backpack counts for set bonuses. With SeneaL PoV Bridge 4.9.0 the Bridge does this itself and this mod leaves it to the Bridge (see Compatibility).
 - Every part can be switched off. A part that is off behaves as without this mod.
 
 ## Installation
@@ -29,18 +29,21 @@ Before removing the mod, set `[Backpack] Enabled = false` and log in once, so th
 |---|---|---|---|
 | Quiver | Enabled | true | Hunter_Legacy quivers go into PoV's quiver cell (next game start) |
 | Backpack | Enabled | true | Backpacks get their own cell; the cape cell takes capes only |
-| Sets | Count held cape | true | The held cape counts for set bonuses (next game start) |
+| Sets | Count held cape | true | The held cape counts for set bonuses (next game start). No effect while SeneaL PoV Bridge counts it (see Compatibility) |
 | Debug | Trace | true | Log equip events of shoulder item, held cape and quivers (at most 200 lines per start) |
 
 ## Compatibility
 
 - Requires Path of Valheiman 6.0.16 and SeneaL UI 1.2.10. Hunter_Legacy and AdventureBackpacks are optional.
-- **Path of Valheiman 7.0.2 (beta):** in use on our server; a player's log shows the quiver, backpack and cape cells working, without errors. PoV 7 is not on Hexium yet, so the dependency still points to 6.0.16.
-- The set bonus part (1.0.3) is not tested in game yet.
+- **SeneaL PoV Bridge 4.9.0 (optional):** its part `CapeSlotFixes` counts the held cape for set bonuses and keeps a worn quiver from taking the held cape's place. Since 1.0.4 this mod checks at game start whether the Bridge has hooked these two places and then leaves each of them to the Bridge, so the cape is not counted twice. The log says which one is active. The switch is then the Bridge's `[Parts] CapeSlotFixes`. With that part off, with an older Bridge or without the Bridge, this mod does both itself as in 1.0.3. The quiver cell and the backpack cell of this mod are unchanged.
+- **Path of Valheiman 7.0.2 (beta):** version 1.0.3 has been in use on our server; a player's log shows the quiver, backpack and cape cells working, without errors. PoV 7 is not on Hexium yet, so the dependency still points to 6.0.16.
+- **Path of Valheiman 7.2.1 (beta):** 1.0.4 was started in a test client with SeneaL UI 1.2.10, SeneaL PoV Bridge 4.9.0, Hunter_Legacy 1.1.16 and AdventureBackpacks 2.4.11. The log shows the nine quivers registered, a worn backpack in its cell with the cape held beside it, and both places left to the Bridge, without warnings or errors from this mod. No Hunter_Legacy quiver was worn in that run.
+- 1.0.4 has not been run on 6.0.16 or 7.0.2. Without the Bridge's `CapeSlotFixes` its code does the same as 1.0.3.
+- The set bonus count is not tested in game yet, neither this mod's own (since 1.0.3) nor together with the Bridge.
 
 ## Credits
 
-- [Path of Valheiman](https://valheim.hexium.gg/mods/treextr/PathOfValheiman) by treextr, [SeneaL UI](https://valheim.hexium.gg/mods/seneaL/SeneaL_UI) by seneaL, Hunter_Legacy by Dreanegade and AdventureBackpacks by Vapok. This is an **unofficial add-on**, not affiliated with or endorsed by any of these authors. It ships none of their code or graphics and hooks into them at runtime.
+- [Path of Valheiman](https://valheim.hexium.gg/mods/treextr/PathOfValheiman) by treextr, [SeneaL UI](https://valheim.hexium.gg/mods/seneaL/SeneaL_UI) by seneaL, SeneaL PoV Bridge by SatanicPanic, Hunter_Legacy by Dreanegade and AdventureBackpacks by Vapok. This is an **unofficial add-on**, not affiliated with or endorsed by any of these authors. It ships none of their code or graphics and hooks into them at runtime.
 - Icon rendered with the author's own tools.
 
 ## Download

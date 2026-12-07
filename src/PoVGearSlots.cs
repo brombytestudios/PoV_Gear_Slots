@@ -25,6 +25,12 @@
 //   Rucksaecke, und was auf Position 63 liegt (ausser dem getragenen Rucksack, den PoV selbst in die Umhang-Zelle holt),
 //   kommt in den Beutel. Vor dem Entfernen des Plugins deshalb Teil R ausschalten und einmal einloggen.
 //
+// 1.0.4 (06.12.2026):
+// - SeneaL PoV Bridge 4.9.0 bringt den Umhang-Schutz (Teil K) und die Satz-Boni (Teil S) selbst mit (Teil "CapeSlotFixes":
+//   Prefix auf CapeSlot.IsCape, Postfix auf Humanoid.GetSetCount, per IL verglichen). Beide Fassungen zusammen zaehlten den
+//   gehaltenen Umhang doppelt (Satz 5/4). Hat die Bridge ihre Fassung schon eingehaengt (sie laedt vor uns, SoftDependency),
+//   bleibt unsere an dieser Stelle aus. Ist der Bridge-Teil aus oder fehlt die Bridge, arbeitet unsere wie in 1.0.3.
+//
 // 1.0.3 (04.12.2026):
 // - Teil S, Satz-Boni: Der Umhang, den SeneaL UI neben einem getragenen Rucksack haelt, zaehlt jetzt fuer Saetze
 //   (Postfix auf Humanoid.GetSetCount). Vorher kam ein 4er-Satz mit Umhang nur auf 3/4. Config [Sets] Count held cape.
@@ -74,7 +80,7 @@ namespace Senfdeckel.PoVGearSlots
     {
         public const string PluginGuid = "senfdeckel.povgearslots";
         public const string PluginName = "PoV Gear Slots";
-        public const string PluginVersion = "1.0.3";
+        public const string PluginVersion = "1.0.4";
         internal const string PovGuid = "treextr.pathofvalheiman";
         internal const string SeneaLUiGuid = "seneaL.valheim.ui";
         internal const string BridgeGuid = "avesatanas.senealui.povskills";
@@ -133,6 +139,20 @@ namespace Senfdeckel.PoVGearSlots
             BackpackPart.Tick();
             SetPart.Tick();
             Trace.Tick();
+        }
+
+        // 1.0.4: Hat SeneaL PoV Bridge (ab 4.9.0, Teil CapeSlotFixes) an dieser Methode schon ihre Fassung eingehaengt?
+        internal const string BridgeCapeFixes = "SeneaLUI.PovSkills.CapeSlotFixes";
+        internal static bool BridgeHas(MethodBase m, bool prefix)
+        {
+            if (m == null) return false;
+            Patches info = Harmony.GetPatchInfo(m);
+            if (info == null) return false;
+            foreach (Patch x in (prefix ? info.Prefixes : info.Postfixes))
+            {
+                if (x.PatchMethod != null && x.PatchMethod.DeclaringType != null && x.PatchMethod.DeclaringType.FullName == BridgeCapeFixes) return true;
+            }
+            return false;
         }
 
         internal static string Inner(Exception e)
@@ -267,6 +287,12 @@ namespace Senfdeckel.PoVGearSlots
                 return;
             }
             heldF = AccessTools.Field(capeSlot, "Item");
+            if (PoVGearSlotsPlugin.BridgeHas(isCape, true))
+            {
+                guardOn = true; // die Pruefung im Log bleibt
+                log.LogInfo("Teil K: Umhang-Schutz kommt von SeneaL PoV Bridge (CapeSlotFixes), die eigene Fassung bleibt aus.");
+                return;
+            }
             h.Patch(isCape, new HarmonyMethod(typeof(QuiverPart), "IsCapePrefix"));
             guardOn = true;
             log.LogInfo("Teil K: Umhang-Schutz an: SeneaL UI haelt keinen Koecher mehr als Umhang neben dem Rucksack.");
@@ -1041,6 +1067,11 @@ namespace Senfdeckel.PoVGearSlots
             updateSe = AccessTools.Method(typeof(Humanoid), "UpdateEquipmentStatusEffects");
             MethodInfo target = AccessTools.Method(typeof(Humanoid), "GetSetCount", new[] { typeof(string) });
             if (target == null) { log.LogWarning("Teil S: Humanoid.GetSetCount fehlt (Valheim-Update?)."); return; }
+            if (PoVGearSlotsPlugin.BridgeHas(target, false))
+            {
+                log.LogInfo("Teil S: Satz-Boni mit gehaltenem Umhang kommen von SeneaL PoV Bridge (CapeSlotFixes), die eigene Fassung bleibt aus.");
+                return;
+            }
             h.Patch(target, postfix: new HarmonyMethod(typeof(SetPart), "GetSetCountPostfix"));
             on = true;
             log.LogInfo("Teil S: Satz-Boni zaehlen den Umhang, den SeneaL UI neben dem Rucksack haelt" +
