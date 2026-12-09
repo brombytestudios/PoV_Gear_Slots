@@ -4,7 +4,7 @@
 
 > **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
 
-Client add-on for **Path of Valheiman 6.0.16** together with **SeneaL UI 1.2.10**: sorts out quiver, backpack and cape slots.
+Client add-on for **Path of Valheiman 7** together with **SeneaL UI 1.2.10**: sorts out quiver, backpack and cape slots.
 
 ## Features
 
@@ -34,11 +34,13 @@ Before removing the mod, set `[Backpack] Enabled = false` and log in once, so th
 
 ## Compatibility
 
-- Requires Path of Valheiman 6.0.16 and SeneaL UI 1.2.10. Hunter_Legacy and AdventureBackpacks are optional.
+- Requires Path of Valheiman 7 and SeneaL UI 1.2.10. Hunter_Legacy and AdventureBackpacks are optional. PoV 7 is not on Hexium yet, so this package lists only SeneaL UI: install PoV 7 yourself. PoV 6 is no longer supported; older versions listed PoV 6.0.16 as a dependency.
 - **SeneaL PoV Bridge 4.9.0 (optional):** its part `CapeSlotFixes` counts the held cape for set bonuses and keeps a worn quiver from taking the held cape's place. Since 1.0.4 this mod checks at game start whether the Bridge has hooked these two places and then leaves each of them to the Bridge, so the cape is not counted twice. The log says which one is active. The switch is then the Bridge's `[Parts] CapeSlotFixes`. With that part off, with an older Bridge or without the Bridge, this mod does both itself as in 1.0.3. The quiver cell and the backpack cell of this mod are unchanged.
-- **Path of Valheiman 7.0.2 (beta):** version 1.0.3 has been in use on our server; a player's log shows the quiver, backpack and cape cells working, without errors. PoV 7 is not on Hexium yet, so the dependency still points to 6.0.16.
+- **Path of Valheiman 7.0.2 (beta):** version 1.0.3 has been in use on our server; a player's log shows the quiver, backpack and cape cells working, without errors.
 - **Path of Valheiman 7.2.1 and 7.3.0 (beta):** 1.0.4 is part of our players' setup since 2026-12-07, first with PoV 7.2.1 and since that evening with PoV 7.3.0. The PoV code it uses is unchanged in 7.3.0. Before that it was started under PoV 7.2.1 in a test client with SeneaL UI 1.2.10, SeneaL PoV Bridge 4.9.0, Hunter_Legacy 1.1.16 and AdventureBackpacks 2.4.11. The log shows the nine quivers registered, a worn backpack in its cell with the cape held beside it, and both places left to the Bridge, without warnings or errors from this mod. No Hunter_Legacy quiver was worn in that run.
-- 1.0.4 has not been run on 6.0.16 or 7.0.2. Without the Bridge's `CapeSlotFixes` its code does the same as 1.0.3.
+- **Path of Valheiman 7.5.1:** 1.0.4 is part of our players' setup since 2026-12-09 (our Version 3.0.0). Before that, a free test under 7.5.1 with one player (about 17 minutes) loaded 101 plugins on the client, none failed, and the log had no error lines from this mod. Read from the IL, every PoV place it uses is still there in 7.5.0 and 7.5.1. One of them changed in 7.5.0 (`Gear.EquipmentApi.Capacity`, a new fallback for quivers of other mods); read from the IL, it does not apply to the quivers this mod registers.
+- 1.0.5 is the same code as 1.0.4; only the version number changed (compared in the IL). Everything above was run with 1.0.4 or older.
+- 1.0.4 has not been run on 7.0.2. Without the Bridge's `CapeSlotFixes` its code does the same as 1.0.3.
 - The set bonus count is not tested in game yet, neither this mod's own (since 1.0.3) nor together with the Bridge.
 
 ## Credits
